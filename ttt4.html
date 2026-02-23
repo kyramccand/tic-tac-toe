@@ -183,19 +183,16 @@
         // Handles the end of the game
         function handleGameOver() {
             if (x_win) {
-                console.log("X wins");
                 document.getElementById("winner").innerText = "X Wins!";
                 document.getElementById("play-again-button").innerHTML = "<button onclick='resetBoard()'> Click to Play Again </button>";
                 fillBoard();
             }
             else if (o_win) {
-                console.log("O wins");
                 document.getElementById("winner").innerText = "O Wins!";
                 document.getElementById("play-again-button").innerHTML = "<button onclick='resetBoard()'> Click to Play Again </button>";
                 fillBoard();
             }
             else if (stalemate) {
-                console.log("Tie");
                 document.getElementById("winner").innerText = "It's a tie!";
                 document.getElementById("play-again-button").innerHTML = "<button onclick='resetBoard()'> Click to Play Again </button>";
                 fillBoard();
