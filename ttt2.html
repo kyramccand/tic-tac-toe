@@ -1,0 +1,68 @@
+<html>
+    <head>
+        <title>Tic Tac Toe</title>
+        <style>
+            body {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            div.board-container {
+                display: flex;
+                flex-direction: row;
+                justify-content: center; */
+                align-items: center;
+                flex-flow: row wrap;
+                width: 400px;
+            }
+            div.square {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                border: 2px solid rgb(0, 0, 0);
+                width: 100px;
+                height: 100px;
+                margin: 5px;
+                font-size: 100px;
+            }
+            div.square:hover {
+                background: rgb(214, 214, 214)
+            }
+            #turn-tracker {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                height: 20px;
+                width: 100px;
+                border: 2px solid rgb(0, 0, 0);
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Tic Tac Toe</h1>
+        <div id="turn-tracker">
+            <span id="player-turn"></span>
+        </div>
+    </body>
+    <script>
+        document.write("<div class='board-container'>")
+
+        const NUM_SQUARES = 9;
+        for (i=0; i<NUM_SQUARES; i++)
+        {
+            id = "sq"+i;
+            document.write( "<div class='square' id='" + id + "'></div>" );
+        }
+
+        document.write("</div>")
+
+        document.getElementById("player-turn").innerText = "X's Turn";
+
+        document.getElementById("sq2").innerText = "X";
+        document.getElementById("sq3").innerText = "O";
+
+    </script>
+</html>

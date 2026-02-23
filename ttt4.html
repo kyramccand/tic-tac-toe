@@ -1,0 +1,257 @@
+<html>
+    <head>
+        <title>Tic Tac Toe</title>
+        <style>
+            body {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            div.board-container {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                width: 400px;
+            }
+            div.board {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                flex-flow: row wrap;
+                width: 100%;
+            }
+            div.square {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                border: 2px solid rgb(0, 0, 0);
+                width: 100px;
+                height: 100px;
+                margin: 5px;
+                font-size: 100px;
+            }
+            div.full {
+                background: #ffffff;
+            }
+            div.full:hover {
+                background: #ffffff !important;
+                /* I learned this here: https://www.sitepoint.com/css-selectors-specificity/ */
+            }
+            div.square:hover {
+                background: rgb(214, 214, 214);
+            }
+            #turn-tracker {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                height: 20px;
+                width: 100px;
+                border: 2px solid rgb(0, 0, 0);
+            }
+            #winning-display {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+            }
+            button {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                height: 20px;
+                width: 300px;
+                border: 2px solid rgb(0, 0, 0);
+                margin: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Tic Tac Toe</h1>
+        <div id="turn-tracker">
+            <span id="player-turn"></span>
+        </div>
+    </body>
+    <script>
+        // Add the board, squares, and empty winning displays
+        document.write("<div class='board-container'>");
+        document.write("<div class='board'>");
+        const NUM_SQUARES = 9;
+        for (i=0; i<NUM_SQUARES; i++)
+        {
+            id = "sq"+i;
+            document.write( "<div class='square' id='" + id + "'></div>" );
+        }
+        document.write("</div>");
+        document.write("<div id='winning-display'>");
+        document.write('<div id="winner"></div>')
+        document.write('<div id="play-again-button"></div>');
+        document.write('</div>');
+        document.write("</div>");
+
+        // Randomly choose who goes first
+        turn_x = Math.random() > 0.5;
+        updateTurnTracker();
+
+        // Set all end of game conditions to false
+        x_win = false;
+        o_win = false;
+        stalemate = false;
+        moves = [];
+
+        // Assign onclick function
+        for (i=0; i<NUM_SQUARES; i++) {
+            document.getElementById("sq" + i).onclick = squareClick;
+        }
+
+        // Functions
+        // ---------
+
+        // Updates the turn tracker element
+        function updateTurnTracker() {
+            if (turn_x) {
+                document.getElementById("player-turn").innerText = "X's Turn";
+            }
+            else {
+                document.getElementById("player-turn").innerText = "O's Turn";
+            }
+        }
+
+        // Resets the board to all blank, clickable squares
+        function resetBoard()
+        {
+            // Reset the squares
+            for (i=0; i<NUM_SQUARES; i++) {
+                document.getElementById("sq" + i).classList.remove("full");
+                document.getElementById("sq" + i).classList.add("square");
+                document.getElementById("sq" + i).innerText = "";
+
+            }
+            // Reset the player turn
+            turn_x = Math.random() > 0.5;
+            // Reset the win displays
+            document.getElementById("winner").innerText = "";
+            document.getElementById("play-again-button").innerHTML = "";
+            // Reset moves
+            moves = [];
+            // Resent winners
+            x_win = false;
+            o_win = false;
+            stalemate = false;
+        }
+
+        // Checks for win conditions
+        function checkWins() {
+            // Find the win conditions
+            winConditions = [];
+            // Horizontal lines
+            winConditions.push(moves[0] + moves[1] + moves[2]);
+            winConditions.push(moves[3] + moves[4] + moves[5]);
+            winConditions.push(moves[6] + moves[7] + moves[8]);
+            // Vertical lines
+            winConditions.push(moves[0] + moves[3] + moves[6]);
+            winConditions.push(moves[1] + moves[4] + moves[7]);
+            winConditions.push(moves[2] + moves[5] + moves[8]);
+            // Diagonal lines
+            winConditions.push(moves[0] + moves[4] + moves[8]);
+            winConditions.push(moves[2] + moves[4] + moves[6]);
+
+            winConditions.forEach(function(condition) {
+                if (condition == "XXX") {
+                    x_win = true;
+                }
+                else if (condition == "OOO") {
+                    o_win = true;
+                }
+            })
+
+            stalemate = true;
+            moves.forEach(function(move) {
+                if (move == "-") {
+                    stalemate = false;
+                }
+            })
+            handleGameOver();
+        }
+
+        // Handles the end of the game
+        function handleGameOver() {
+            if (x_win) {
+                console.log("X wins");
+                document.getElementById("winner").innerText = "X Wins!";
+                document.getElementById("play-again-button").innerHTML = "<button onclick='resetBoard()'> Click to Play Again </button>";
+                fillBoard();
+            }
+            else if (o_win) {
+                console.log("O wins");
+                document.getElementById("winner").innerText = "O Wins!";
+                document.getElementById("play-again-button").innerHTML = "<button onclick='resetBoard()'> Click to Play Again </button>";
+                fillBoard();
+            }
+            else if (stalemate) {
+                console.log("Tie");
+                document.getElementById("winner").innerText = "It's a tie!";
+                document.getElementById("play-again-button").innerHTML = "<button onclick='resetBoard()'> Click to Play Again </button>";
+                fillBoard();
+            }
+        }
+
+        function fillBoard() {
+            for (i=0; i<NUM_SQUARES; i++) {
+                document.getElementById("sq" + i).classList.add("full");
+            }
+        }
+        
+        function squareClick()
+        {
+            // Don't allow clicks on full squares
+            if (this.classList.contains("full")) {
+                return;
+            }
+            // Enter correct symbol
+            if (turn_x)
+            {
+                this.innerText = "X";
+            }
+            else
+            {
+                this.innerText = "O";
+            }
+            
+            // "Fill" the square
+            this.classList.add("full");
+
+            // Log the moves
+            squares = document.querySelectorAll("div.square");
+            moves = [];
+            squares.forEach(function(item) {
+                move = item.innerText;
+                if (move == "") {
+                    move = "-";
+                }
+                moves.push(move);
+            })
+
+            // Alternate turns
+            turn_x = !turn_x;
+
+            // Check for a winner
+            checkWins();
+
+            // Update turn tracker
+            updateTurnTracker();
+            
+        }
+
+
+
+
+
+    </script>
+</html>
